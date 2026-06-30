@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minha Conta — Lance Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../global.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header header--simple">
+    <div class="header__main container">
+      <a class="logo" href="../index.html">
+        <span class="logo__dot"></span>
+        Lance<span class="logo__thin">Store</span>
+      </a>
+      <nav class="header__actions">
+        <a class="action-link" href="../index.html">Home</a>
+        <a class="action-link" href="../wishlist/index.html">Favoritos</a>
+        <a class="action-link" href="../cart/index.html">Sacola</a>
+        <a class="action-link" href="../login/index.html">Entrar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main container">
+    <section class="page-head">
+      <div>
+        <span class="tag tag--eyebrow">Conta</span>
+        <h1>Seu perfil Lance Store</h1>
+        <p>Acesse seus pedidos, preferências e informações de entrega.</p>
+      </div>
+      <a href="../index.html" class="btn btn--primary">Voltar à loja</a>
+    </section>
+
+    <section id="accountContent" class="account-content"></section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__col footer__brand">
+        <a class="logo logo--footer" href="../index.html">LanceStore</a>
+        <p>Moda com estilo, entrega rápida e atendimento que entende você.</p>
+      </div>
+      <div class="footer__col">
+        <h4>Institucional</h4>
+        <a href="#">Quem somos</a>
+        <a href="#">Trabalhe conosco</a>
+        <a href="#">Política de privacidade</a>
+        <a href="#">Termos de uso</a>
+      </div>
+      <div class="footer__col">
+        <h4>Atendimento</h4>
+        <a href="#">Central de ajuda</a>
+        <a href="#">Prazo de entrega</a>
+        <a href="#">Trocas e devoluções</a>
+        <a href="#">Fale conosco</a>
+      </div>
+      <div class="footer__col">
+        <h4>Categorias</h4>
+        <a href="../index.html">Feminino</a>
+        <a href="../index.html">Masculino</a>
+        <a href="../index.html">Kids</a>
+        <a href="../index.html">Outlet</a>
+      </div>
+      <div class="footer__col">
+        <h4>Pagamento</h4>
+        <div class="footer__payment">
+          <span class="pay-badge">VISA</span>
+          <span class="pay-badge">MASTER</span>
+          <span class="pay-badge">PIX</span>
+          <span class="pay-badge">BOLETO</span>
+        </div>
+        <h4 style="margin-top:16px">Segurança</h4>
+        <span style="color:#cabfc9;font-size:.85rem">🔒 Site 100% seguro</span>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <p>© <span id="year"></span> Lance Store. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="../global.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

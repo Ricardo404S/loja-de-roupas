@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — Lance Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../global.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HEADER ADMIN -->
+  <header class="admin-header">
+    <div class="admin-header__inner">
+      <a class="logo" href="../index.html">
+        <span class="logo__dot"></span>Lance<span class="logo__thin">Store</span>
+      </a>
+      <span class="admin-badge">Painel Admin</span>
+      <nav class="admin-header__nav">
+        <a href="../index.html" class="admin-nav-link">← Ver loja</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar">
+      <nav class="admin-menu">
+        <button class="admin-menu__item is-active" data-section="products">
+          <svg class="icon" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          Produtos
+        </button>
+        <button class="admin-menu__item" data-section="add">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          Adicionar produto
+        </button>
+        <button class="admin-menu__item" data-section="stock">
+          <svg class="icon" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Controle de estoque
+        </button>
+        <button class="admin-menu__item" data-section="categories">
+          <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          Categorias
+        </button>
+        <button class="admin-menu__item" data-section="events">
+          <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Eventos
+        </button>
+      </nav>
+
+      <div class="admin-stats">
+        <div class="admin-stat">
+          <span id="statTotal">0</span>
+          <label>Produtos cadastrados</label>
+        </div>
+        <div class="admin-stat">
+          <span id="statOut">0</span>
+          <label>Sem estoque</label>
+        </div>
+        <div class="admin-stat">
+          <span id="statNew">0</span>
+          <label>Novidades</label>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="admin-main">
+
+      <!-- SEÇÃO: LISTA DE PRODUTOS -->
+      <section class="admin-section is-active" id="sectionProducts">
+        <div class="admin-section__head">
+          <h1>Todos os produtos</h1>
+          <div class="admin-toolbar">
+            <input type="text" class="admin-search" id="prodSearch" placeholder="Buscar produto ou marca...">
+            <select class="admin-select" id="prodFilter">
+              <option value="">Todas as categorias</option>
+              <option value="feminino">Feminino</option>
+              <option value="masculino">Masculino</option>
+              <option value="kids">Kids</option>
+              <option value="calçados">Calçados</option>
+              <option value="esportes">Esportes</option>
+              <option value="beleza">Beleza</option>
+              <option value="sale">Outlet</option>
+            </select>
+          </div>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table" id="prodTable">
+            <thead>
+              <tr>
+                <th>Produto</th>
+                <th>Marca</th>
+                <th>Categoria</th>
+                <th>Preço</th>
+                <th>Estoque</th>
+                <th>Status</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="prodTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SEÇÃO: ADICIONAR PRODUTO -->
+      <section class="admin-section" id="sectionAdd">
+        <div class="admin-section__head">
+          <h1 id="formTitle">Adicionar novo produto</h1>
+        </div>
+
+        <div class="admin-form-wrap">
+          <form id="productForm" class="admin-form">
+            <input type="hidden" id="editId">
+
+            <div class="form-row form-row--2">
+              <div class="form-group">
+                <label>Nome do produto *</label>
+                <input type="text" id="fName" placeholder="Ex: Vestido Midi Floral" required>
+              </div>
+              <div class="form-group">
+                <label>Marca *</label>
+                <input type="text" id="fBrand" placeholder="Ex: Farm" required>
+              </div>
+            </div>
+
+            <div class="form-row form-row--3">
+              <div class="form-group">
+                <label>Categoria *</label>
+                <select id="fCat" required>
+                  <option value="">Selecione</option>
+                  <option value="feminino">Feminino</option>
+                  <option value="masculino">Masculino</option>
+                  <option value="kids">Kids</option>
+                  <option value="calçados">Calçados</option>
+                  <option value="esportes">Esportes</option>
+                  <option value="beleza">Beleza</option>
+                  <option value="sale">Outlet / Sale</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Subcategoria</label>
+                <input type="text" id="fSubcat" placeholder="Ex: vestidos, tenis...">
+              </div>
+              <div class="form-group">
+                <label>Quantidade em estoque *</label>
+                <input type="number" id="fStock" placeholder="0" min="0" required>
+              </div>
+            </div>
+
+            <div class="form-row form-row--3">
+              <div class="form-group">
+                <label>Preço atual (R$) *</label>
+                <input type="number" id="fPrice" placeholder="0.00" step="0.01" min="0" required>
+              </div>
+              <div class="form-group">
+                <label>Preço antigo (R$) <small>opcional</small></label>
+                <input type="number" id="fOldPrice" placeholder="0.00" step="0.01" min="0">
+              </div>
+              <div class="form-group">
+                <label>Desconto (%)</label>
+                <input type="number" id="fDiscount" placeholder="0" min="0" max="100">
+                <span class="form-hint">Deixe 0 se não tiver desconto</span>
+              </div>
+            </div>
+
+            <div class="form-row form-row--2">
+              <div class="form-group">
+                <label>Tamanhos disponíveis *</label>
+                <input type="text" id="fSizes" placeholder='Ex: P,M,G,GG ou 38,39,40,41' required>
+                <span class="form-hint">Separe por vírgula</span>
+              </div>
+              <div class="form-group">
+                <label>Avaliação (0 a 5)</label>
+                <input type="number" id="fRating" placeholder="4.8" step="0.1" min="0" max="5">
+              </div>
+            </div>
+
+            <div class="form-row form-row--2">
+              <div class="form-group">
+                <label>Imagem do produto <small>opcional</small></label>
+                <div class="img-picker" id="imgPicker" onclick="document.getElementById('fImgFile').click()">
+                  <div class="img-picker__placeholder" id="imgPlaceholder">
+                    <svg class="icon" viewBox="0 0 24 24" style="width:32px;height:32px;stroke:var(--pink-500)"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                    <span>Clique para escolher da galeria</span>
+                    <small>JPG, PNG, WEBP — até 5MB</small>
+                  </div>
+                  <img id="imgPreview" class="img-picker__preview" style="display:none" alt="Preview">
+                  <button type="button" class="img-picker__remove" id="imgRemoveBtn" style="display:none" onclick="removeImage(event)">✕ Remover imagem</button>
+                </div>
+                <input type="file" id="fImgFile" accept="image/*" style="display:none">
+                <input type="hidden" id="fImg">
+              </div>
+              <div class="form-group">
+                <label>Cor de fundo <small>usada se não houver imagem</small></label>
+                <input type="text" id="fColor" placeholder="linear-gradient(140deg,#E991AC,#F6BFD0)">
+                <span class="form-hint">Gradiente CSS ou cor sólida</span>
+                <div class="color-preview" id="colorPreview"></div>
+              </div>
+            </div>
+
+            <div class="form-row form-row--2">
+              <div class="form-group form-group--check">
+                <label class="check-label">
+                  <input type="checkbox" id="fIsNew">
+                  <span>Marcar como novidade (badge "Novo")</span>
+                </label>
+              </div>
+              <div class="form-group form-row form-row--inline">
+                <div class="color-swatches">
+                  <span>Cores rápidas:</span>
+                  <button type="button" class="swatch" style="background:linear-gradient(140deg,#E991AC,#F6BFD0)" data-color="linear-gradient(140deg,#E991AC,#F6BFD0)" title="Rosa"></button>
+                  <button type="button" class="swatch" style="background:linear-gradient(140deg,#2B2630,#574d5c)" data-color="linear-gradient(140deg,#2B2630,#574d5c)" title="Escuro"></button>
+                  <button type="button" class="swatch" style="background:linear-gradient(140deg,#C7A06B,#E9D2A8)" data-color="linear-gradient(140deg,#C7A06B,#E9D2A8)" title="Dourado"></button>
+                  <button type="button" class="swatch" style="background:linear-gradient(140deg,#f5f5f5,#e0e0e0)" data-color="linear-gradient(140deg,#f5f5f5,#e0e0e0)" title="Branco"></button>
+                  <button type="button" class="swatch" style="background:linear-gradient(140deg,#1a2a4a,#2d3f6b)" data-color="linear-gradient(140deg,#1a2a4a,#2d3f6b)" title="Azul"></button>
+                  <button type="button" class="swatch" style="background:linear-gradient(140deg,#FCE4EA,#F6BFD0)" data-color="linear-gradient(140deg,#FCE4EA,#F6BFD0)" title="Rosa claro"></button>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="btn btn--ghost" id="cancelEdit" style="display:none" onclick="cancelEdit()">Cancelar edição</button>
+              <button type="submit" class="btn btn--primary" id="submitBtn">Cadastrar produto</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- SEÇÃO: ESTOQUE -->
+      <section class="admin-section" id="sectionStock">
+        <div class="admin-section__head">
+          <h1>Controle de estoque</h1>
+          <p>Produtos com estoque zerado ficam ocultos na loja. Clique em "Reativar" para repor.</p>
+        </div>
+
+        <div class="stock-tabs">
+          <button class="stock-tab is-active" data-stock="low">⚠️ Estoque baixo (1–5)</button>
+          <button class="stock-tab" data-stock="out">❌ Sem estoque</button>
+          <button class="stock-tab" data-stock="ok">✅ Em estoque</button>
+        </div>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table" id="stockTable">
+            <thead>
+              <tr>
+                <th>Produto</th>
+                <th>Marca</th>
+                <th>Preço</th>
+                <th>Estoque atual</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="stockTableBody"></tbody>
+          </table>
+          <div class="stock-empty" id="stockEmpty" style="display:none">
+            <p>Nenhum produto nesta categoria de estoque.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO: CATEGORIAS -->
+      <section class="admin-section" id="sectionCategories">
+        <div class="admin-section__head">
+          <h1>Categorias</h1>
+          <button class="btn btn--primary" onclick="openCatModal()">+ Nova categoria</button>
+        </div>
+        <div class="cat-grid" id="catGrid"></div>
+      </section>
+
+      <!-- SEÇÃO: EVENTOS -->
+      <section class="admin-section" id="sectionEvents">
+        <div class="admin-section__head">
+          <h1>Eventos e banners</h1>
+          <button class="btn btn--primary" onclick="openEventModal()">+ Novo evento</button>
+        </div>
+        <div class="events-grid" id="eventsGrid"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MODAL EDITOR DE IMAGEM -->
+  <div class="modal-overlay img-editor-modal" id="imgEditorModal" style="display:none">
+    <div class="img-editor">
+      <div class="img-editor__head">
+        <h3>Ajustar imagem</h3>
+        <p>Arraste a imagem para posicionar e use o controle para o tamanho. O quadro branco representa exatamente como vai aparecer no card do produto.</p>
+      </div>
+      <div class="img-editor__body">
+        <!-- PREVIEW CARD referência -->
+        <div class="img-editor__ref">
+          <span class="img-editor__ref-label">Card do produto (referência)</span>
+          <div class="img-editor__card-preview">
+            <div class="img-editor__viewport" id="editorViewport">
+              <img id="editorImg" draggable="false" alt="preview">
+            </div>
+            <div class="img-editor__card-body">
+              <div class="img-editor__card-brand">Marca</div>
+              <div class="img-editor__card-name">Nome do produto</div>
+              <div class="img-editor__card-price">R$ 0,00</div>
+            </div>
+          </div>
+        </div>
+        <!-- CONTROLES -->
+        <div class="img-editor__controls">
+          <label class="img-editor__ctrl-label">
+            Tamanho da imagem
+            <span id="editorScaleVal">100%</span>
+          </label>
+          <input type="range" id="editorScale" min="50" max="200" value="100" class="img-editor__range">
+          <div class="img-editor__ctrl-hints">
+            <span>Menor</span><span>Maior</span>
+          </div>
+          <p class="img-editor__drag-hint">💡 Arraste a imagem para posicioná-la</p>
+          <button type="button" class="btn btn--ghost btn--small" id="editorReset">Centralizar</button>
+        </div>
+      </div>
+      <div class="img-editor__foot">
+        <button type="button" class="btn btn--ghost" onclick="closeImgEditor()">Cancelar</button>
+        <button type="button" class="btn btn--primary" onclick="confirmImgEditor()">Confirmar posição</button>
+      </div>
+    </div>
+  </div>
+  <input type="hidden" id="fImgPosition" value="center center">
+
+  <!-- MODAL CATEGORIA -->
+  <div class="modal-overlay" id="catModalOverlay" style="display:none">
+    <div class="modal modal--wide">
+      <h3 id="catModalTitle">Nova categoria</h3>
+      <form id="catForm" class="admin-form" style="margin-top:16px">
+        <input type="hidden" id="catEditId">
+        <div class="form-row form-row--2">
+          <div class="form-group">
+            <label>Nome da categoria *</label>
+            <input type="text" id="catName" placeholder="Ex: Feminino" required>
+          </div>
+          <div class="form-group">
+            <label>Slug (URL) *</label>
+            <input type="text" id="catSlug" placeholder="Ex: feminino" required>
+            <span class="form-hint">Sem espaços ou acentos</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Descrição</label>
+          <input type="text" id="catDesc" placeholder="Ex: Moda feminina completa">
+        </div>
+        <div class="form-row form-row--2">
+          <div class="form-group">
+            <label>Imagem da categoria</label>
+            <div class="img-picker img-picker--sm" id="catImgPicker" onclick="document.getElementById('catImgFile').click()">
+              <div class="img-picker__placeholder" id="catImgPlaceholder">
+                <svg viewBox="0 0 24 24" style="width:24px;height:24px;stroke:var(--pink-500)"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                <span>Clique para escolher</span>
+              </div>
+              <img id="catImgPreview" style="display:none;width:100%;height:100%;object-fit:cover;border-radius:10px" alt="">
+              <button type="button" class="img-picker__remove" id="catImgRemove" style="display:none" onclick="removeCatImg(event)">✕</button>
+            </div>
+            <input type="file" id="catImgFile" accept="image/*" style="display:none">
+            <input type="hidden" id="catImg">
+          </div>
+          <div class="form-group">
+            <label>Cor de fundo</label>
+            <input type="text" id="catColor" placeholder="linear-gradient(140deg,#E991AC,#F6BFD0)">
+            <div class="color-preview" id="catColorPreview" style="margin-top:8px"></div>
+            <div class="color-swatches" style="margin-top:8px">
+              <button type="button" class="swatch" style="background:linear-gradient(140deg,#E991AC,#F6BFD0)" data-target="catColor" data-color="linear-gradient(140deg,#E991AC,#F6BFD0)"></button>
+              <button type="button" class="swatch" style="background:linear-gradient(140deg,#2B2630,#574d5c)" data-target="catColor" data-color="linear-gradient(140deg,#2B2630,#574d5c)"></button>
+              <button type="button" class="swatch" style="background:linear-gradient(140deg,#C7A06B,#E9D2A8)" data-target="catColor" data-color="linear-gradient(140deg,#C7A06B,#E9D2A8)"></button>
+              <button type="button" class="swatch" style="background:linear-gradient(140deg,#1a2a4a,#2d3f6b)" data-target="catColor" data-color="linear-gradient(140deg,#1a2a4a,#2d3f6b)"></button>
+              <button type="button" class="swatch" style="background:linear-gradient(140deg,#2d6a2d,#4a9e4a)" data-target="catColor" data-color="linear-gradient(140deg,#2d6a2d,#4a9e4a)"></button>
+            </div>
+          </div>
+        </div>
+        <div class="modal-actions" style="margin-top:8px">
+          <button type="button" class="btn btn--ghost" onclick="closeCatModal()">Cancelar</button>
+          <button type="submit" class="btn btn--primary">Salvar categoria</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL EVENTO -->
+  <div class="modal-overlay" id="eventModalOverlay" style="display:none">
+    <div class="modal modal--wide">
+      <h3 id="eventModalTitle">Novo evento</h3>
+      <form id="eventForm" class="admin-form" style="margin-top:16px">
+        <input type="hidden" id="eventEditId">
+        <div class="form-row form-row--2">
+          <div class="form-group">
+            <label>Título do evento *</label>
+            <input type="text" id="eventTitle" placeholder="Ex: Liquidação de Verão" required>
+          </div>
+          <div class="form-group">
+            <label>Subtítulo / chamada</label>
+            <input type="text" id="eventSubtitle" placeholder="Ex: Até 60% off em toda loja">
+          </div>
+        </div>
+        <div class="form-row form-row--3">
+          <div class="form-group">
+            <label>Data de início *</label>
+            <input type="date" id="eventStart" required>
+          </div>
+          <div class="form-group">
+            <label>Data de término *</label>
+            <input type="date" id="eventEnd" required>
+          </div>
+          <div class="form-group">
+            <label>Link do botão</label>
+            <input type="text" id="eventLink" placeholder="Ex: ?cat=sale">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Texto do botão</label>
+          <input type="text" id="eventBtn" placeholder="Ex: Ver ofertas">
+        </div>
+        <div class="form-row form-row--2">
+          <div class="form-group">
+            <label>Imagem / banner do evento</label>
+            <div class="img-picker img-picker--banner" id="eventImgPicker" onclick="document.getElementById('eventImgFile').click()">
+              <div class="img-picker__placeholder" id="eventImgPlaceholder">
+                <svg viewBox="0 0 24 24" style="width:28px;height:28px;stroke:var(--pink-500)"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                <span>Clique para escolher o banner</span>
+                <small>Recomendado: 1200×400px</small>
+              </div>
+              <img id="eventImgPreview" style="display:none;width:100%;height:100%;object-fit:cover;border-radius:10px" alt="">
+              <button type="button" class="img-picker__remove" id="eventImgRemove" style="display:none" onclick="removeEventImg(event)">✕ Remover</button>
+            </div>
+            <input type="file" id="eventImgFile" accept="image/*" style="display:none">
+            <input type="hidden" id="eventImg">
+          </div>
+          <div class="form-group">
+            <label>Cor de fundo do banner</label>
+            <input type="text" id="eventColor" placeholder="linear-gradient(135deg,#E991AC,#2B2630)">
+            <div class="color-preview" id="eventColorPreview" style="margin-top:8px;height:60px"></div>
+            <div class="color-swatches" style="margin-top:8px">
+              <button type="button" class="swatch" style="background:linear-gradient(135deg,#E991AC,#2B2630)" data-target="eventColor" data-color="linear-gradient(135deg,#E991AC,#2B2630)"></button>
+              <button type="button" class="swatch" style="background:linear-gradient(135deg,#C7A06B,#2B2630)" data-target="eventColor" data-color="linear-gradient(135deg,#C7A06B,#2B2630)"></button>
+              <button type="button" class="swatch" style="background:linear-gradient(135deg,#1a2a4a,#E991AC)" data-target="eventColor" data-color="linear-gradient(135deg,#1a2a4a,#E991AC)"></button>
+              <button type="button" class="swatch" style="background:linear-gradient(135deg,#2d6a2d,#C7A06B)" data-target="eventColor" data-color="linear-gradient(135deg,#2d6a2d,#C7A06B)"></button>
+            </div>
+            <div class="form-group form-group--check" style="margin-top:12px">
+              <label class="check-label">
+                <input type="checkbox" id="eventActive" checked>
+                <span>Evento ativo (visível na loja)</span>
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="modal-actions" style="margin-top:8px">
+          <button type="button" class="btn btn--ghost" onclick="closeEventModal()">Cancelar</button>
+          <button type="submit" class="btn btn--primary">Salvar evento</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL CONFIRMAÇÃO -->
+  <div class="modal-overlay" id="modalOverlay" style="display:none">
+    <div class="modal">
+      <h3 id="modalTitle">Confirmar ação</h3>
+      <p id="modalMsg"></p>
+      <div class="modal-actions">
+        <button class="btn btn--ghost" onclick="closeModal()">Cancelar</button>
+        <button class="btn btn--primary" id="modalConfirm" style="background:var(--sale)">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script src="../global.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

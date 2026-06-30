@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produtos — Lance Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="global.css">
+  <link rel="stylesheet" href="plp.css">
+</head>
+<body>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar__inner container">
+      <span>📦 Frete grátis acima de R$299 | Parcele em até 10x sem juros</span>
+      <div class="topbar__links">
+        <a href="#" onclick="openPage('login')">Entrar</a>
+        <span>|</span>
+        <a href="#">Atendimento</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="header__main container">
+      <button class="nav__toggle" id="navToggle">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="logo" href="index.html">
+        <span class="logo__dot"></span>Lance<span class="logo__thin">Store</span>
+      </a>
+      <div class="searchbar" id="searchbar">
+        <input type="text" id="searchInput" placeholder="Buscar produtos, marcas..." autocomplete="off">
+        <div class="searchbar__suggestions" id="searchSuggestions"></div>
+        <button id="searchBtn"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></button>
+      </div>
+      <nav class="header__actions">
+        <button class="action-btn" onclick="openPage('wishlist')">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="action-badge" id="wishlistCount">0</span>
+          <span class="action-label">Favoritos</span>
+        </button>
+        <button class="action-btn cart-btn" onclick="openCartDrawer()">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="action-badge" id="cartCount">0</span>
+          <span class="action-label">Sacola</span>
+        </button>
+      </nav>
+    </div>
+    <nav class="mega-nav" id="megaNav">
+      <div class="container">
+        <ul class="mega-nav__list">
+          <li class="mega-nav__item"><a href="#" onclick="openPLP('feminino')">Feminino</a></li>
+          <li class="mega-nav__item"><a href="#" onclick="openPLP('masculino')">Masculino</a></li>
+          <li class="mega-nav__item"><a href="#" onclick="openPLP('kids')">Kids</a></li>
+          <li class="mega-nav__item"><a href="#" onclick="openPLP('esportes')">Esportes</a></li>
+          <li class="mega-nav__item"><a href="#" onclick="openPLP('beleza')">Beleza</a></li>
+          <li class="mega-nav__item highlight"><a href="#" onclick="openPLP('sale')">🔥 Outlet</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb">
+    <div class="container">
+      <nav class="breadcrumb__nav">
+        <a href="index.html">Home</a>
+        <svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px"><polyline points="9 18 15 12 9 6"/></svg>
+        <span id="breadcrumbCat">Todos os produtos</span>
+      </nav>
+    </div>
+  </div>
+
+  <main>
+    <div class="container">
+      <div class="plp-layout">
+
+        <!-- SIDEBAR FILTERS -->
+        <aside class="sidebar" id="sidebar">
+          <div class="sidebar__head">
+            <h3>Filtrar</h3>
+            <button class="sidebar__clear" id="clearFilters">Limpar filtros</button>
+          </div>
+
+          <!-- Categorias -->
+          <div class="filter-group">
+            <button class="filter-group__toggle" data-target="filterCats">
+              Categorias
+              <svg class="icon" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="filter-group__body" id="filterCats">
+              <label class="filter-check"><input type="radio" name="cat" value="todos" checked> Todos</label>
+              <label class="filter-check"><input type="radio" name="cat" value="feminino"> Feminino</label>
+              <label class="filter-check"><input type="radio" name="cat" value="masculino"> Masculino</label>
+              <label class="filter-check"><input type="radio" name="cat" value="kids"> Kids</label>
+              <label class="filter-check"><input type="radio" name="cat" value="calçados"> Calçados</label>
+              <label class="filter-check"><input type="radio" name="cat" value="esportes"> Esportes</label>
+              <label class="filter-check"><input type="radio" name="cat" value="beleza"> Beleza</label>
+              <label class="filter-check"><input type="radio" name="cat" value="sale"> Outlet</label>
+            </div>
+          </div>
+
+          <!-- Preço -->
+          <div class="filter-group">
+            <button class="filter-group__toggle" data-target="filterPrice">
+              Preço
+              <svg class="icon" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="filter-group__body" id="filterPrice">
+              <label class="filter-check"><input type="radio" name="price" value="all" checked> Todos os preços</label>
+              <label class="filter-check"><input type="radio" name="price" value="0-100"> Até R$100</label>
+              <label class="filter-check"><input type="radio" name="price" value="100-200"> R$100 a R$200</label>
+              <label class="filter-check"><input type="radio" name="price" value="200-400"> R$200 a R$400</label>
+              <label class="filter-check"><input type="radio" name="price" value="400+"> Acima de R$400</label>
+            </div>
+          </div>
+
+          <!-- Tamanho -->
+          <div class="filter-group">
+            <button class="filter-group__toggle" data-target="filterSize">
+              Tamanho
+              <svg class="icon" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="filter-group__body" id="filterSize">
+              <div class="size-grid">
+                <button class="size-filter-btn" data-size="PP">PP</button>
+                <button class="size-filter-btn" data-size="P">P</button>
+                <button class="size-filter-btn" data-size="M">M</button>
+                <button class="size-filter-btn" data-size="G">G</button>
+                <button class="size-filter-btn" data-size="GG">GG</button>
+                <button class="size-filter-btn" data-size="XGG">XGG</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Marcas -->
+          <div class="filter-group">
+            <button class="filter-group__toggle" data-target="filterBrand">
+              Marca
+              <svg class="icon" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="filter-group__body" id="filterBrand">
+              <label class="filter-check"><input type="checkbox" value="Adidas"> Adidas</label>
+              <label class="filter-check"><input type="checkbox" value="Nike"> Nike</label>
+              <label class="filter-check"><input type="checkbox" value="Farm"> Farm</label>
+              <label class="filter-check"><input type="checkbox" value="Animale"> Animale</label>
+              <label class="filter-check"><input type="checkbox" value="Reserva"> Reserva</label>
+              <label class="filter-check"><input type="checkbox" value="Colcci"> Colcci</label>
+              <label class="filter-check"><input type="checkbox" value="Arezzo"> Arezzo</label>
+              <label class="filter-check"><input type="checkbox" value="Schutz"> Schutz</label>
+              <label class="filter-check"><input type="checkbox" value="Mormaii"> Mormaii</label>
+            </div>
+          </div>
+
+          <!-- Desconto -->
+          <div class="filter-group">
+            <button class="filter-group__toggle" data-target="filterDiscount">
+              Desconto
+              <svg class="icon" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="filter-group__body" id="filterDiscount">
+              <label class="filter-check"><input type="checkbox" value="20"> 20% off ou mais</label>
+              <label class="filter-check"><input type="checkbox" value="30"> 30% off ou mais</label>
+              <label class="filter-check"><input type="checkbox" value="50"> 50% off ou mais</label>
+            </div>
+          </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <div class="plp-main">
+
+          <!-- TOOLBAR -->
+          <div class="plp-toolbar">
+            <div class="plp-toolbar__left">
+              <h1 class="plp-title" id="plpTitle">Todos os produtos</h1>
+              <span class="plp-count" id="plpCount"></span>
+            </div>
+            <div class="plp-toolbar__right">
+              <button class="mobile-filter-btn" id="mobileFilterBtn">
+                <svg class="icon" viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
+                Filtrar
+              </button>
+              <select class="sort-select" id="sortSelect">
+                <option value="relevance">Relevância</option>
+                <option value="price-asc">Menor preço</option>
+                <option value="price-desc">Maior preço</option>
+                <option value="discount">Maior desconto</option>
+                <option value="newest">Novidades</option>
+                <option value="rating">Mais avaliados</option>
+              </select>
+              <div class="view-toggle">
+                <button class="view-btn is-active" data-view="grid" title="Grade">
+                  <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                </button>
+                <button class="view-btn" data-view="list" title="Lista">
+                  <svg class="icon" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ACTIVE FILTERS CHIPS -->
+          <div class="active-filters" id="activeFilters"></div>
+
+          <!-- PRODUCTS GRID -->
+          <div class="plp-grid" id="plpGrid" data-view="grid"></div>
+
+          <!-- EMPTY STATE -->
+          <div class="plp-empty" id="plpEmpty" style="display:none">
+            <svg class="icon" viewBox="0 0 24 24" style="width:64px;height:64px;stroke:var(--pink-300)"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <h3>Nenhum produto encontrado</h3>
+            <p>Tente outros filtros ou <a href="#" onclick="clearAllFilters()">limpar os filtros</a></p>
+          </div>
+
+          <!-- PAGINATION -->
+          <div class="pagination" id="pagination"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mobile-filter-overlay" id="mobileFilterOverlay">
+      <div class="mobile-filter-panel">
+        <div class="mobile-filter-head">
+          <h3>Filtros</h3>
+          <button onclick="closeMobileFilter()" class="btn btn--ghost">Fechar</button>
+        </div>
+        <div class="mobile-filter-body" id="mobileFilterBody"></div>
+        <div class="mobile-filter-foot">
+          <button class="btn btn--ghost btn--full" onclick="closeMobileFilter()">Cancelar</button>
+          <button class="btn btn--primary btn--full" onclick="closeMobileFilter()">Aplicar</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__bottom">
+        <p>© <span id="year"></span> Lance Store. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FAB -->
+  <a href="https://wa.me/5511999999999" target="_blank" class="fab-whatsapp">
+    <svg viewBox="0 0 24 24" fill="#fff" width="28" height="28"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.119.553 4.107 1.523 5.832L.057 23.88a.498.498 0 0 0 .609.61l6.101-1.459A11.934 11.934 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.8 9.8 0 0 1-5.027-1.385l-.36-.214-3.733.893.921-3.641-.235-.374A9.795 9.795 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+  </a>
+
+  <!-- CART DRAWER -->
+  <div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer__head">
+      <h3>Minha Sacola</h3>
+      <button onclick="closeDrawer()" class="drawer-close">✕</button>
+    </div>
+    <div class="cart-drawer__body" id="cartDrawerBody">
+      <div class="cart-empty" id="cartEmpty" style="display:flex">
+        <svg viewBox="0 0 24 24" class="icon" style="width:48px;height:48px;stroke:var(--pink-300)"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <p>Sua sacola está vazia</p>
+        <button class="btn btn--primary" onclick="closeDrawer()">Continuar comprando</button>
+      </div>
+      <div id="cartItemsList"></div>
+    </div>
+    <div class="cart-drawer__foot" id="cartDrawerFoot" style="display:none">
+      <div class="cart-total"><span>Total</span><strong id="cartTotalDrawer">R$ 0,00</strong></div>
+      <button class="btn btn--primary btn--full" onclick="openPage('cart')">Fechar pedido</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="global.js"></script>
+  <script src="plp.js"></script>
+</body>
+</html>

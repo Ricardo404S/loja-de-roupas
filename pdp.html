@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produto — Lance Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="global.css">
+  <link rel="stylesheet" href="pdp.css">
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar__inner container">
+      <span>📦 Frete grátis acima de R$299 | Parcele em até 10x sem juros</span>
+      <div class="topbar__links">
+        <a href="#" onclick="openPage('login')">Entrar</a><span>|</span><a href="#">Atendimento</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="header" id="header">
+    <div class="header__main container">
+      <button class="nav__toggle" id="navToggle"><span></span><span></span><span></span></button>
+      <a class="logo" href="index.html"><span class="logo__dot"></span>Lance<span class="logo__thin">Store</span></a>
+      <div class="searchbar" id="searchbar">
+        <input type="text" id="searchInput" placeholder="Buscar produtos..." autocomplete="off">
+        <div class="searchbar__suggestions" id="searchSuggestions"></div>
+        <button id="searchBtn"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></button>
+      </div>
+      <nav class="header__actions">
+        <button class="action-btn" onclick="openPage('wishlist')">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="action-badge" id="wishlistCount">0</span>
+          <span class="action-label">Favoritos</span>
+        </button>
+        <button class="action-btn cart-btn" onclick="openCartDrawer()">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="action-badge" id="cartCount">0</span>
+          <span class="action-label">Sacola</span>
+        </button>
+      </nav>
+    </div>
+    <nav class="mega-nav" id="megaNav">
+      <div class="container">
+        <ul class="mega-nav__list">
+          <li class="mega-nav__item"><a href="#" onclick="openPLP('feminino')">Feminino</a></li>
+          <li class="mega-nav__item"><a href="#" onclick="openPLP('masculino')">Masculino</a></li>
+          <li class="mega-nav__item"><a href="#" onclick="openPLP('kids')">Kids</a></li>
+          <li class="mega-nav__item"><a href="#" onclick="openPLP('esportes')">Esportes</a></li>
+          <li class="mega-nav__item"><a href="#" onclick="openPLP('beleza')">Beleza</a></li>
+          <li class="mega-nav__item highlight"><a href="#" onclick="openPLP('sale')">🔥 Outlet</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb">
+    <div class="container">
+      <nav class="breadcrumb__nav" id="pdpBreadcrumb">
+        <a href="index.html">Home</a>
+        <svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px"><polyline points="9 18 15 12 9 6"/></svg>
+        <a href="plp.html">Produtos</a>
+        <svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px"><polyline points="9 18 15 12 9 6"/></svg>
+        <span id="pdpBreadcrumbName">Produto</span>
+      </nav>
+    </div>
+  </div>
+
+  <main>
+    <div class="container">
+      <div class="pdp-layout" id="pdpLayout">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- TABS: Descrição / Avaliações / Dúvidas -->
+      <div class="pdp-tabs">
+        <div class="pdp-tabs__nav">
+          <button class="pdp-tab-btn is-active" data-tab="desc">Descrição</button>
+          <button class="pdp-tab-btn" data-tab="reviews">Avaliações (<span id="reviewCount">0</span>)</button>
+          <button class="pdp-tab-btn" data-tab="faq">Dúvidas frequentes</button>
+        </div>
+        <div class="pdp-tab-body" id="tabDesc">
+          <div id="tabDescContent"></div>
+        </div>
+        <div class="pdp-tab-body" id="tabReviews" style="display:none">
+          <div class="reviews-layout">
+            <div class="reviews-summary" id="reviewsSummary"></div>
+            <div class="reviews-list" id="reviewsList"></div>
+          </div>
+        </div>
+        <div class="pdp-tab-body" id="tabFaq" style="display:none">
+          <div class="faq-list" id="faqList"></div>
+        </div>
+      </div>
+
+      <!-- RELATED PRODUCTS -->
+      <section class="section">
+        <div class="section__head">
+          <h2 class="section__title">Você também pode gostar</h2>
+        </div>
+        <div class="products-row" id="relatedGrid"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__bottom">
+        <p>© <span id="year"></span> Lance Store. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/5511999999999" target="_blank" class="fab-whatsapp">
+    <svg viewBox="0 0 24 24" fill="#fff" width="28" height="28"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.119.553 4.107 1.523 5.832L.057 23.88a.498.498 0 0 0 .609.61l6.101-1.459A11.934 11.934 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.8 9.8 0 0 1-5.027-1.385l-.36-.214-3.733.893.921-3.641-.235-.374A9.795 9.795 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+  </a>
+
+  <!-- STICKY ADD BAR (mobile) -->
+  <div class="sticky-add-bar" id="stickyAddBar" style="display:none">
+    <div class="sticky-add-bar__info" id="stickyInfo"></div>
+    <button class="btn btn--primary" id="stickyAddBtn">Adicionar à sacola</button>
+  </div>
+
+  <div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer__head"><h3>Minha Sacola</h3><button onclick="closeDrawer()" class="drawer-close">✕</button></div>
+    <div class="cart-drawer__body" id="cartDrawerBody">
+      <div class="cart-empty" id="cartEmpty" style="display:flex">
+        <svg viewBox="0 0 24 24" class="icon" style="width:48px;height:48px;stroke:var(--pink-300)"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <p>Sua sacola está vazia</p>
+        <button class="btn btn--primary" onclick="closeDrawer()">Continuar comprando</button>
+      </div>
+      <div id="cartItemsList"></div>
+    </div>
+    <div class="cart-drawer__foot" id="cartDrawerFoot" style="display:none">
+      <div class="cart-total"><span>Total</span><strong id="cartTotalDrawer">R$ 0,00</strong></div>
+      <button class="btn btn--primary btn--full" onclick="openPage('cart')">Fechar pedido</button>
+    </div>
+  </aside>
+  <div class="toast" id="toast"></div>
+
+  <script src="global.js"></script>
+  <script src="pdp.js"></script>
+</body>
+</html>

@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lance Store — Moda & Estilo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="global.css">
+  <link rel="stylesheet" href="home.css">
+</head>
+<body>
+
+  <!-- ===== TOPBAR ===== -->
+  <div class="topbar">
+    <div class="topbar__inner container">
+      <span>📦 Frete grátis acima de R$299 | Parcele em até 10x sem juros</span>
+      <div class="topbar__links">
+        <a href="#" onclick="openPage('login')">Entrar</a>
+        <span>|</span>
+        <a href="#" onclick="openPage('login')">Criar conta</a>
+        <span>|</span>
+        <a href="#">Atendimento</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header" id="header">
+    <div class="header__main container">
+      <button class="nav__toggle" id="navToggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <a class="logo" href="index.html">
+        <span class="logo__dot"></span>
+        Lance<span class="logo__thin">Store</span>
+      </a>
+
+      <div class="searchbar" id="searchbar">
+        <input type="text" id="searchInput" placeholder="Busque por produto, marca ou categoria..." autocomplete="off">
+        <div class="searchbar__suggestions" id="searchSuggestions"></div>
+        <button id="searchBtn" aria-label="Buscar">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </button>
+      </div>
+
+      <nav class="header__actions">
+        <button class="action-btn" onclick="openPage('wishlist')" title="Favoritos">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="action-badge" id="wishlistCount">0</span>
+          <span class="action-label">Favoritos</span>
+        </button>
+        <button class="action-btn" onclick="openPage('account')" title="Minha conta">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span class="action-label">Conta</span>
+        </button>
+        <button class="action-btn cart-btn" onclick="openPage('cart')" title="Carrinho">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="action-badge" id="cartCount">0</span>
+          <span class="action-label">Sacola</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- MEGA NAV -->
+    <nav class="mega-nav" id="megaNav">
+      <div class="container">
+        <ul class="mega-nav__list">
+          <li class="mega-nav__item has-submenu">
+            <a href="#" onclick="openPLP('feminino')">Feminino</a>
+            <div class="submenu">
+              <div class="submenu__col">
+                <h4>Roupas</h4>
+                <a href="#" onclick="openPLP('vestidos')">Vestidos</a>
+                <a href="#" onclick="openPLP('blusas')">Blusas e Camisetas</a>
+                <a href="#" onclick="openPLP('calças')">Calças</a>
+                <a href="#" onclick="openPLP('saias')">Saias</a>
+                <a href="#" onclick="openPLP('shorts')">Shorts</a>
+              </div>
+              <div class="submenu__col">
+                <h4>Calçados</h4>
+                <a href="#" onclick="openPLP('sandálias')">Sandálias</a>
+                <a href="#" onclick="openPLP('tênis')">Tênis</a>
+                <a href="#" onclick="openPLP('saltos')">Saltos</a>
+                <a href="#" onclick="openPLP('botas')">Botas</a>
+              </div>
+              <div class="submenu__col">
+                <h4>Acessórios</h4>
+                <a href="#" onclick="openPLP('bolsas')">Bolsas</a>
+                <a href="#" onclick="openPLP('cintos')">Cintos</a>
+                <a href="#" onclick="openPLP('joias')">Joias</a>
+                <a href="#" onclick="openPLP('óculos')">Óculos</a>
+              </div>
+              <div class="submenu__promo">
+                <div class="submenu__banner">
+                  <span class="tag--eyebrow tag">Nova Coleção</span>
+                  <p>Verão 2025 chegou! Peças exclusivas com desconto especial.</p>
+                  <a href="#" onclick="openPLP('feminino')" class="btn btn--light btn--small">Ver tudo</a>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="mega-nav__item has-submenu">
+            <a href="#" onclick="openPLP('masculino')">Masculino</a>
+            <div class="submenu">
+              <div class="submenu__col">
+                <h4>Roupas</h4>
+                <a href="#" onclick="openPLP('camisas')">Camisas</a>
+                <a href="#" onclick="openPLP('calças-masc')">Calças</a>
+                <a href="#" onclick="openPLP('bermudas')">Bermudas</a>
+                <a href="#" onclick="openPLP('camisetas')">Camisetas</a>
+              </div>
+              <div class="submenu__col">
+                <h4>Calçados</h4>
+                <a href="#" onclick="openPLP('tênis-masc')">Tênis</a>
+                <a href="#" onclick="openPLP('social')">Sapatos Sociais</a>
+                <a href="#" onclick="openPLP('chinelos')">Chinelos</a>
+              </div>
+            </div>
+          </li>
+          <li class="mega-nav__item"><a href="#" onclick="openPLP('kids')">Kids</a></li>
+          <li class="mega-nav__item"><a href="#" onclick="openPLP('esportes')">Esportes</a></li>
+          <li class="mega-nav__item"><a href="#" onclick="openPLP('casa')">Casa & Decor</a></li>
+          <li class="mega-nav__item"><a href="#" onclick="openPLP('beleza')">Beleza</a></li>
+          <li class="mega-nav__item highlight"><a href="#" onclick="openPLP('sale')">🔥 Outlet</a></li>
+          <li class="mega-nav__item"><a href="#" onclick="openPLP('marcas')">Marcas</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main id="mainContent">
+
+    <!-- HERO CARROSSEL -->
+    <section class="hero">
+      <div class="hero__track" id="heroTrack">
+        <!-- Slides renderizados dinamicamente pelo home.js a partir dos eventos do admin -->
+      </div>
+      <div class="hero__dots" id="heroDots"></div>
+      <button class="hero__arrow hero__arrow--prev" id="heroPrev">&#8249;</button>
+      <button class="hero__arrow hero__arrow--next" id="heroNext">&#8250;</button>
+    </section>
+
+    <!-- STRIP BENEFÍCIOS -->
+    <div class="strip">
+      <div class="strip__inner container">
+        <div class="strip__item">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          Frete grátis acima de R$299
+        </div>
+        <div class="strip__item">
+          <svg class="icon" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          10x sem juros no cartão
+        </div>
+        <div class="strip__item">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Atendimento 24h
+        </div>
+        <div class="strip__item">
+          <svg class="icon" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          Troca grátis em 30 dias
+        </div>
+      </div>
+    </div>
+
+    <!-- CATEGORIAS VISUAIS -->
+    <section class="section">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title">Compre por categoria</h2>
+        </div>
+        <div class="cat-grid" id="homeCatGrid">
+          <!-- Categorias renderizadas dinamicamente pelo home.js a partir do admin -->
+        </div>
+      </div>
+    </section>
+
+    <!-- OFERTAS DO DIA -->
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <span class="tag tag--eyebrow">Hoje</span>
+            <h2 class="section__title">Ofertas do dia</h2>
+          </div>
+          <div class="countdown" id="ofertasCountdown">
+            <span>Termina em:</span>
+            <div class="countdown__time">
+              <span id="cntH">08</span>:<span id="cntM">42</span>:<span id="cntS">15</span>
+            </div>
+          </div>
+        </div>
+        <div class="products-row" id="ofertasGrid"></div>
+      </div>
+    </section>
+
+    <!-- CARROSSEL DE MARCAS -->
+    <section class="section brands-section">
+      <div class="container">
+        <h2 class="section__title" style="text-align:center;margin-bottom:28px">Marcas em destaque</h2>
+        <div class="brands-track-wrap">
+          <div class="brands-track" id="brandsTrack">
+            <div class="brand-pill" onclick="openPLP('adidas')">Adidas</div>
+            <div class="brand-pill" onclick="openPLP('nike')">Nike</div>
+            <div class="brand-pill" onclick="openPLP('farm')">Farm</div>
+            <div class="brand-pill" onclick="openPLP('animale')">Animale</div>
+            <div class="brand-pill" onclick="openPLP('reserva')">Reserva</div>
+            <div class="brand-pill" onclick="openPLP('levi')">Levi's</div>
+            <div class="brand-pill" onclick="openPLP('colcci')">Colcci</div>
+            <div class="brand-pill" onclick="openPLP('oakley')">Oakley</div>
+            <div class="brand-pill" onclick="openPLP('arezzo')">Arezzo</div>
+            <div class="brand-pill" onclick="openPLP('schutz')">Schutz</div>
+            <div class="brand-pill" onclick="openPLP('mormaii')">Mormaii</div>
+            <div class="brand-pill" onclick="openPLP('dudalina')">Dudalina</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIS VENDIDOS -->
+    <section class="section">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <span class="tag tag--eyebrow">Top</span>
+            <h2 class="section__title">Mais vendidos</h2>
+          </div>
+          <button class="btn btn--ghost" onclick="openPLP('mais-vendidos')">Ver todos</button>
+        </div>
+        <div class="products-row" id="topGrid"></div>
+      </div>
+    </section>
+
+    <!-- BANNER OUTLET -->
+    <section class="outlet-banner" onclick="openPLP('sale')">
+      <div class="container">
+        <div class="outlet-banner__inner">
+          <div>
+            <span class="tag tag--eyebrow" style="color:var(--pink-300)">Outlet Lance</span>
+            <h2>Até <strong>70% off</strong> em produtos selecionados</h2>
+            <p>Aproveite enquanto durar o estoque!</p>
+            <button class="btn btn--light">Ir para o outlet</button>
+          </div>
+          <div class="outlet-banner__deco"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LANÇAMENTOS -->
+    <section class="section">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <span class="tag tag--eyebrow">Novo</span>
+            <h2 class="section__title">Lançamentos</h2>
+          </div>
+          <button class="btn btn--ghost" onclick="openPLP('lancamentos')">Ver todos</button>
+        </div>
+        <div class="products-row" id="newGrid"></div>
+      </div>
+    </section>
+
+    <!-- DEPOIMENTOS -->
+    <section class="section section--alt">
+      <div class="container">
+        <h2 class="section__title" style="text-align:center;margin-bottom:32px">O que dizem nossos clientes</h2>
+        <div class="testimonials-grid">
+          <figure class="testimonial">
+            <div class="testimonial__stars">★★★★★</div>
+            <blockquote>"Comprei um vestido e chegou em 2 dias! Qualidade incrível, muito além do esperado. Com certeza vou comprar mais."</blockquote>
+            <figcaption>Ana C. — São Paulo</figcaption>
+          </figure>
+          <figure class="testimonial">
+            <div class="testimonial__stars">★★★★★</div>
+            <blockquote>"Atendimento nota 10. Precisei trocar o tamanho e foi super fácil. O novo par chegou rapidinho."</blockquote>
+            <figcaption>Ricardo M. — Rio de Janeiro</figcaption>
+          </figure>
+          <figure class="testimonial">
+            <div class="testimonial__stars">★★★★☆</div>
+            <blockquote>"Variedade enorme de marcas. Encontrei tudo que precisava em um só lugar com ótimo preço."</blockquote>
+            <figcaption>Fernanda L. — Curitiba</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__col footer__brand">
+          <a class="logo logo--footer" href="index.html">
+            <span class="logo__dot"></span>Lance<span class="logo__thin">Store</span>
+          </a>
+          <p>Sua loja de moda online com as melhores marcas e os melhores preços.</p>
+          <div class="footer__social">
+            <a href="#" title="Instagram">
+              <svg class="icon" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="#" title="Facebook">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="#" title="WhatsApp">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer__col">
+          <h4>Institucional</h4>
+          <a href="#">Quem somos</a>
+          <a href="#">Trabalhe conosco</a>
+          <a href="#">Política de privacidade</a>
+          <a href="#">Termos de uso</a>
+        </div>
+        <div class="footer__col">
+          <h4>Atendimento</h4>
+          <a href="#">Central de ajuda</a>
+          <a href="#">Prazo de entrega</a>
+          <a href="#">Trocas e devoluções</a>
+          <a href="#">Fale conosco</a>
+        </div>
+        <div class="footer__col">
+          <h4>Categorias</h4>
+          <a href="#" onclick="openPLP('feminino')">Feminino</a>
+          <a href="#" onclick="openPLP('masculino')">Masculino</a>
+          <a href="#" onclick="openPLP('kids')">Kids</a>
+          <a href="#" onclick="openPLP('calçados')">Calçados</a>
+          <a href="#" onclick="openPLP('sale')">Outlet</a>
+        </div>
+        <div class="footer__col">
+          <h4>Pagamento</h4>
+          <div class="footer__payment">
+            <span class="pay-badge">VISA</span>
+            <span class="pay-badge">MASTER</span>
+            <span class="pay-badge">PIX</span>
+            <span class="pay-badge">BOLETO</span>
+          </div>
+          <h4 style="margin-top:16px">Segurança</h4>
+          <span style="color:#cabfc9;font-size:.85rem">🔒 Site 100% seguro</span>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>© <span id="year"></span> Lance Store. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FAB WHATSAPP -->
+  <a href="https://wa.me/5511999999999" target="_blank" class="fab-whatsapp" title="WhatsApp">
+    <svg viewBox="0 0 24 24" fill="#fff" width="28" height="28"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.119.553 4.107 1.523 5.832L.057 23.88a.498.498 0 0 0 .609.61l6.101-1.459A11.934 11.934 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.8 9.8 0 0 1-5.027-1.385l-.36-.214-3.733.893.921-3.641-.235-.374A9.795 9.795 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+  </a>
+
+  <!-- MINI CART DRAWER -->
+  <div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer__head">
+      <h3>Minha Sacola</h3>
+      <button onclick="closeDrawer()" class="drawer-close">✕</button>
+    </div>
+    <div class="cart-drawer__body" id="cartDrawerBody">
+      <div class="cart-empty" id="cartEmpty">
+        <svg viewBox="0 0 24 24" class="icon" style="width:48px;height:48px;stroke:var(--pink-300)"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <p>Sua sacola está vazia</p>
+        <button class="btn btn--primary" onclick="closeDrawer()">Continuar comprando</button>
+      </div>
+      <div id="cartItemsList"></div>
+    </div>
+    <div class="cart-drawer__foot" id="cartDrawerFoot" style="display:none">
+      <div class="cart-total">
+        <span>Total</span>
+        <strong id="cartTotalDrawer">R$ 0,00</strong>
+      </div>
+      <button class="btn btn--primary btn--full" onclick="openPage('cart')">Fechar pedido</button>
+      <button class="btn btn--ghost btn--full" onclick="closeDrawer()">Continuar comprando</button>
+    </div>
+  </aside>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script src="global.js"></script>
+  <script src="home.js"></script>
+</body>
+</html>
